@@ -4,7 +4,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    # atuin
+    atuin
     # autojump
     # inputs.ghostty.packages.${pkgs.system}.default
     nushell

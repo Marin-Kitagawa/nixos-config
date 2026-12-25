@@ -3,7 +3,7 @@
     aircrack-ng
     binwalk
     burpsuite
-    caido
+    caido-desktop
     cewl
     crunch
     dirb
@@ -30,7 +30,7 @@
     nmap
     proxychains-ng
     pwncat
-    python313Packages.pypykatz
+    python315Packages.pypykatz
     radare2
     responder
     social-engineer-toolkit

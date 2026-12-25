@@ -16,13 +16,13 @@
     bully
     burpsuite
     cadaver
-    caido
+    caido-desktop
     chisel
     cntlm
     coercer
     corkscrew
     cowpatty
-    creds
+    # creds
     darkstat
     dnschef
     dnsmasq
@@ -104,13 +104,13 @@
     proxychains-ng
     pwnat
     pwncat
-    python313Packages.impacket
-    python313Packages.ldapdomaindump
-    python313Packages.netmap
-    python313Packages.scapy
-    python313Packages.sshtunnel
-    python313Packages.torpy
-    python313Packages.websockify
+    python315Packages.impacket
+    python315Packages.ldapdomaindump
+    python315Packages.netmap
+    python315Packages.scapy
+    python315Packages.sshtunnel
+    python315Packages.torpy
+    python315Packages.websockify
     rathole
     reaverwps-t6x
     redsocks
@@ -130,7 +130,7 @@
     sslh
     sslscan
     sslsplit
-    stacs
+    # stacs # removed from nixpkgs (unmaintained upstream)
     stunnel
     suricata
     swaks

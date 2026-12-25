@@ -6,13 +6,13 @@
     # archivebox
     arp-scan
     bettercap
-    bloodhound
+    bloodhound-ce
     bloodhound-py
     # https://github.com/NixOS/nixpkgs/issues/425333
     # boofuzz
     brutespray
     burpsuite
-    caido
+    caido-desktop
     # cameradar # broken
     certipy
     certsync
@@ -94,7 +94,7 @@
     # https://github.com/NixOS/nixpkgs/issues/425336
     # kube-hunter
     ldapdomaindump
-    ldeep
+    # ldeep
     # https://github.com/NixOS/nixpkgs/issues/425358
     # libtins
     ligolo-ng
@@ -129,31 +129,31 @@
     pwnat
     pwncat
     # https://github.com/NixOS/nixpkgs/issues/425357
-    # python313Packages.angrop
-    python313Packages.certipy-ad
-    python313Packages.dnspython
-    python313Packages.httpx
-    python313Packages.impacket
-    python313Packages.ldapdomaindump
-    python313Packages.minidump
-    python313Packages.minikerberos
-    python313Packages.myjwt
-    # python313Packages.patator # marked as broken
-    python313Packages.pypykatz
+    # python315Packages.angrop
+    python315Packages.certipy-ad
+    python315Packages.dnspython
+    python315Packages.httpx
+    python315Packages.impacket
+    python315Packages.ldapdomaindump
+    python315Packages.minidump
+    python315Packages.minikerberos
+    python315Packages.myjwt
+    # python315Packages.patator # marked as broken
+    python315Packages.pypykatz
     # https://github.com/NixOS/nixpkgs/issues/425342
-    # python313Packages.rfcat
-    python313Packages.ropper
-    python313Packages.scapy
+    # python315Packages.rfcat
+    python315Packages.ropper
+    python315Packages.scapy
     # https://github.com/NixOS/nixpkgs/issues/425363
-    # python313Packages.scrapy
+    # python315Packages.scrapy
     # https://github.com/NixOS/nixpkgs/issues/308232
-    # python312Packages.scrapy-deltafetch
-    # python312Packages.scrapy-fake-useragent
-    # python312Packages.scrapy-splash
-    python313Packages.shodan
-    python313Packages.thefuzz
+    # python315Packages.scrapy-deltafetch
+    # python315Packages.scrapy-fake-useragent
+    # python315Packages.scrapy-splash
+    python315Packages.shodan
+    python315Packages.thefuzz
     # https://github.com/NixOS/nixpkgs/issues/425365
-    # python312Packages.uncompyle6
+    # python315Packages.uncompyle6
     radare2
     redsocks
     responder
@@ -165,7 +165,7 @@
     # https://github.com/NixOS/nixpkgs/issues/425369
     # routersploit
     sherlock
-    smbmap
+    # smbmap
     snmpcheck
     snort
     snscrape

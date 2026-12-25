@@ -6,7 +6,7 @@
     asn
     assetfinder
     bind
-    bloodhound
+    bloodhound-ce
     bloodhound-py
     cantoolz
     certgraph
@@ -39,8 +39,8 @@
     httping
     katana
     kiterunner
-    knockpy
-    ldeep
+    # knockpy
+    # ldeep
     linux-exploit-suggester
     # https://github.com/NixOS/nixpkgs/issues/425353
     # maigret
@@ -54,18 +54,18 @@
     parsero
     photon
     proxmark3
-    python313Packages.shodan
+    python315Packages.shodan
     # https://github.com/NixOS/nixpkgs/issues/425363
-    # python313Packages.scrapy
+    # python315Packages.scrapy
     # https://github.com/NixOS/nixpkgs/issues/308232
-    # python312Packages.scrapy-deltafetch
-    # python312Packages.scrapy-fake-useragent
-    # python312Packages.scrapy-splash
-    python313Packages.spyse-python
+    # python315Packages.scrapy-deltafetch
+    # python315Packages.scrapy-fake-useragent
+    # python315Packages.scrapy-splash
+    python315Packages.spyse-python
     rita
     sherlock
     sleuthkit
-    smbmap
+    # smbmap
     sn0int
     sniffglue
     snmpcheck

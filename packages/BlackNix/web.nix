@@ -9,9 +9,9 @@
     # boofuzz
     brakeman
     burpsuite
-    caido
+    caido-desktop
     cantoolz
-    chipsec
+    # chipsec
     clairvoyance
     commix
     crackql
@@ -19,7 +19,7 @@
     dalfox
     dirb
     dirstalk
-    dontgo403
+    nomore403
     doona
     feroxbuster
     ffuf
@@ -33,7 +33,7 @@
     graphqlmap
     graphw00f
     hakrawler
-    honggfuzz
+    # honggfuzz
     httpx
     interactsh
     jaeles
@@ -56,16 +56,16 @@
     photon
     plecost
     psudohash
-    python313Packages.arsenic
-    python313Packages.httpx
-    python313Packages.pyjsparser
+    python315Packages.arsenic
+    python315Packages.httpx
+    python315Packages.pyjsparser
     # https://github.com/NixOS/nixpkgs/issues/425363
-    # python313Packages.scrapy
+    # python315Packages.scrapy
     # https://github.com/NixOS/nixpkgs/issues/308232
-    # python312Packages.scrapy-deltafetch
-    # python312Packages.scrapy-fake-useragent
-    # python312Packages.scrapy-splash
-    python313Packages.thefuzz
+    # python315Packages.scrapy-deltafetch
+    # python315Packages.scrapy-fake-useragent
+    # python315Packages.scrapy-splash
+    python315Packages.thefuzz
     radamsa
     responder
     ruler
@@ -77,7 +77,7 @@
     # https://github.com/NixOS/nixpkgs/issues/425370
     # trinity
     wafw00f
-    wapiti
+    # wapiti
     webanalyze
     websploit
     wfuzz

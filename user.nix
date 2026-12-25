@@ -95,8 +95,8 @@
     powershell
     poetry
     protobuf
-    python3
-    python312Packages.pip
+    python315
+    python315Packages.pip
     qalculate-qt
     qbittorrent
     reversal-icon-theme

@@ -45,9 +45,9 @@
     #phrasendrescher
     pixiewps
     psudohash
-    python313Packages.myjwt
-    # python313Packages.patator # marked as broken
-    python313Packages.pypykatz
+    python315Packages.myjwt
+    # python315Packages.patator # marked as broken
+    python315Packages.pypykatz
     #rarcrack
     reaverwps-t6x
     sha1collisiondetection

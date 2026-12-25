@@ -4,7 +4,7 @@
     arjun
     assetfinder
     burpsuite
-    caido
+    caido-desktop
     cewl
     chaos
     commix
@@ -31,7 +31,7 @@
     jaeles
     joomscan
     jwt-hack
-    knockpy
+    # knockpy
     masscan
     metasploit
     naabu
@@ -41,8 +41,8 @@
     nuclei
     psudohash
     pwncat
-    python313Packages.httpx
-    # python313Packages.patator # marked as broken
+    python315Packages.httpx
+    # python315Packages.patator # marked as broken
     rustscan
     sqlmap
     subfinder

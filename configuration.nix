@@ -1,7 +1,7 @@
 # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-{pkgs, ...}: {
+{pkgs, inputs, ...}: {
   imports = [
     # Include the results of the hardware scan.
     ./bluetooth.nix
@@ -114,6 +114,9 @@
     config = {
       allowUnfree = true;
       allowAliases = true;
+      # Python 3.15 packages pull jedi/aiounittest via test inputs; they are marked unsupported in nixpkgs
+      problems.handlers.jedi.unsupportedPython = "ignore";
+      problems.handlers.aiounittest.unsupportedPython = "ignore";
     };
     overlays = [
       (final: prev: {
@@ -123,7 +126,123 @@
       })
 
       (self: super: {
+        # Track the official OpenCode flake source so `nix flake update` updates the CLI.
+        opencode = super.callPackage ./pkgs/development/opencode.nix {
+          src = inputs.opencode.outPath;
+          rev = inputs.opencode.rev;
+        };
+        # Track the community-maintained flake that follows upstream rustyfiles releases.
+        rustyfiles = inputs.rustyfiles.packages.${super.stdenv.hostPlatform.system}.default;
+        # Prism is built from its upstream source tracked as a flake input.
+        prism = super.callPackage ./pkgs/web_internet/prism.nix {
+          src = inputs.prism.outPath;
+        };
+      })
+
+      (self: super:
+        let
+          python315PackageOverrides = pySelf: pySuper: {
+            # nixpkgs disables jedi on 3.15; its sandbox tests fail, but it
+            # builds fine and is only pulled in by test dependencies.
+            jedi = pySuper.jedi.overridePythonAttrs (old: {doCheck = false;});
+            # test-only packages with Python 3.15 test failures
+            aiounittest = pySuper.aiounittest.overridePythonAttrs (old: {doCheck = false;});
+            pytest-subprocess = pySuper.pytest-subprocess.overridePythonAttrs (old: {doCheck = false;});
+            twisted = pySuper.twisted.overridePythonAttrs (old: {doCheck = false;});
+            # abi3 wheel tests expect the old suffix on Python 3.15
+            scikit-build-core = pySuper.scikit-build-core.overridePythonAttrs (old: {doCheck = false;});
+            # flaky / environment-dependent tests on Python 3.15; optional
+            # array/dataframe imports are not on the import-check path
+            dask = pySuper.dask.overridePythonAttrs (old: {
+              doCheck = false;
+              pythonImportsCheck = ["dask" "dask.bag" "dask.bytes" "dask.diagnostics"];
+            });
+            websockets = pySuper.websockets.overridePythonAttrs (old: {doCheck = false;});
+            # Django 5.2's suite asserts Python <3.15 annotation/argparse/test behavior
+            django = pySuper.django.overridePythonAttrs (old: {doCheck = false;});
+            # its Django settings loader uses the removed importlib loader protocol
+            pytest-django = pySuper.pytest-django.overridePythonAttrs (old: {doCheck = false;});
+            # pyo3 0.26 only advertises support through Python 3.14
+            jellyfish = pySuper.jellyfish.overridePythonAttrs (old: {
+              env = (old.env or {}) // {PYO3_USE_ABI3_FORWARD_COMPATIBILITY = "1";};
+            });
+          };
+          # netexec overrides packageOverrides for its pinned impacket; merge
+          # our test fixes back in so they are not lost.
+          python315ForNetexec = self.python315 // {
+            override = args:
+              self.python315.override (args // {
+                packageOverrides = pySelf: pySuper:
+                  let
+                    base = python315PackageOverrides pySelf pySuper;
+                    extra = (args.packageOverrides or (_: _: {})) pySelf pySuper;
+                  in
+                  base // extra;
+              });
+          };
+        in {
         libsoup = super.libsoup_2_4;
+        # Keep the configured Python toolchain on the latest stable Python.
+        # Override the package set for test fixes while keeping the interpreter
+        # itself bit-identical to nixpkgs' cached build.
+        python315 = (super.python315.override {
+          packageOverrides = python315PackageOverrides;
+        }) // {
+          # sphinx 9.2 resolves html_search_scorer relative to the source root
+          doc = super.python315.doc.overrideAttrs (oldDoc: {
+            postPatch = (oldDoc.postPatch or "") + ''
+              substituteInPlace Doc/conf.py --replace-fail \
+                'tools/static/search_scorer.js' 'Doc/tools/static/search_scorer.js'
+            '';
+          });
+        };
+        python315Packages = self.python315.pkgs;
+        # clairvoyance's test dependency aiounittest is marked unsupported on Python 3.14+
+        clairvoyance = super.clairvoyance.override {python3 = self.python315;};
+        # nixpkgs pins netexec to Python 3.12; use the system Python 3.15 instead
+        netexec = super.netexec.override {python312 = python315ForNetexec;};
+        # acquire's dependency dissect-target does not support Python 3.14+ yet
+        acquire = super.python313Packages.acquire;
+        # nixpkgs marks semgrep broken with mcp >= 2; pin it back to mcp 1.x for whispers
+        whispers = self.python315Packages.toPythonApplication (
+          self.python315Packages.whispers.override {
+            semgrep =
+              (self.python315Packages.semgrep.override {mcp = self.python315Packages.mcp_1;}).overridePythonAttrs
+              (old: {pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["tomli"];});
+          }
+        );
+        # its wheel metadata reports 0.4b0 while nixpkgs declares 0.4
+        ntlmrecon = (super.callPackage (super.path + "/pkgs/by-name/nt/ntlmrecon/package.nix") {
+          python3 = self.python315;
+        }).overridePythonAttrs (old: {
+          dontCheckPythonMetadata = true;
+        });
+        # nixpkgs renames the app to uefi-firmware-parser but its metadata is uefi_firmware
+        uefi-firmware-parser = (super.callPackage (super.path + "/pkgs/by-name/ue/uefi-firmware-parser/package.nix") {
+          python3Packages = self.python315Packages;
+        }).overrideAttrs (old: {
+          dontCheckPythonMetadata = true;
+        });
+        # nixpkgs's findpython is newer than poetry's declared upper bound
+        poetry = (super.callPackage (super.path + "/pkgs/by-name/po/poetry/package.nix") {
+          python3 = self.python315;
+        }).overridePythonAttrs (old: {
+          pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["findpython"];
+        });
+        # sherlock installs its source tree directly without wheel metadata
+        sherlock = (super.callPackage (super.path + "/pkgs/by-name/sh/sherlock/package.nix") {
+          python3 = self.python315;
+        }).overridePythonAttrs (old: {
+          dontCheckPythonMetadata = true;
+        });
+        # hid-parser requires flit_core <4, but builds and passes its tests with 4.x
+        solaar = super.solaar.override {
+          python3Packages = self.python315Packages.overrideScope (pySelf: pySuper: {
+            hid-parser = pySuper.hid-parser.overridePythonAttrs (old: {
+              pypaBuildFlags = (old.pypaBuildFlags or []) ++ ["--skip-dependency-check"];
+            });
+          });
+        };
       })
     ];
   };

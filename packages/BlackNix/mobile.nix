@@ -31,12 +31,12 @@
     pev
     pwntools
     # https://github.com/NixOS/nixpkgs/issues/425357
-    # python313Packages.angrop
-    python313Packages.distorm3
-    python313Packages.frida-python
-    python313Packages.pwntools
-    python313Packages.pyaxmlparser
-    python313Packages.pyjsparser
+    # python315Packages.angrop
+    python315Packages.distorm3
+    python315Packages.frida-python
+    python315Packages.pwntools
+    python315Packages.pyaxmlparser
+    python315Packages.pyjsparser
     quark-engine
     radare2
     # https://github.com/NixOS/nixpkgs/issues/466575

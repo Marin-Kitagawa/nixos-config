@@ -9,11 +9,16 @@
       url = "github:Marin-Kitagawa/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
+    opencode = {
+      url = "github:anomalyco/opencode";
+    };
+    rustyfiles = {
+      url = "github:smykoff/rustyfiles.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    prism = {
+      url = "github:FortoGraphy/prism-download-manager";
+      flake = false;
     };
     # ghostty = {
     #   url = "github:ghostty-org/ghostty";

@@ -11,10 +11,10 @@
     fwbuilder
     ghidra
     netsniff-ng
-    python313Packages.impacket
+    python315Packages.impacket
     recoverjpeg
     sleuthkit
-    wapiti
+    # wapiti
     wireshark
     zap
   ];
