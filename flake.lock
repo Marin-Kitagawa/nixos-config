@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798263182,
-        "narHash": "sha256-jg0zvSo1sP7Rc7WdiCi6SZ1zmSGWziM6ZA/QbzsPy8g=",
+        "lastModified": 1798263653,
+        "narHash": "sha256-EekRsfNxDi13SAe91UeqB9DexYQqlpUzf/ZNg0yBE+g=",
         "owner": "Marin-Kitagawa",
         "repo": "gumcp",
-        "rev": "12e1bb889110d59e501340ad3c09254b1471c9d0",
+        "rev": "947b930f18076962f83e4ac871cfe72981c0eb9f",
         "type": "github"
       },
       "original": {

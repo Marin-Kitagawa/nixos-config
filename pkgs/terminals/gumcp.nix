@@ -2,7 +2,7 @@
   lib,
   buildGoModule,
   src,
-  version ? "0.1.0",
+  version ? "0.1.1",
 }:
 buildGoModule rec {
   pname = "gumcp";
