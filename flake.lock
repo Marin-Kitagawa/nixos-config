@@ -31,40 +31,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1798117420,
-        "narHash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "opencode": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1798204839,
-        "narHash": "sha256-mwxykb01v6Cch9kcshsBCx9tkwPsswO/3hNxm20D5SY=",
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "rev": "eeb0de15dc8201e7d43f8e9f853e6ca01969d718",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "type": "github"
-      }
-    },
     "prism": {
       "flake": false,
       "locked": {
@@ -85,10 +51,11 @@
       "inputs": {
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
-        "opencode": "opencode",
         "prism": "prism",
         "rustyfiles": "rustyfiles",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "ternIcon": "ternIcon",
+        "ternManifest": "ternManifest"
       }
     },
     "rustyfiles": {
@@ -129,6 +96,30 @@
         "owner": "Marin-Kitagawa",
         "repo": "sops-nix",
         "type": "github"
+      }
+    },
+    "ternIcon": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-xc49AePHcn2OKRwZabw7jd/M3AzeOH6CmIAcIXteXXw=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/stencil-hq/tern/main/app/tern/assets/icon/png/tern-512.png"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/stencil-hq/tern/main/app/tern/assets/icon/png/tern-512.png"
+      }
+    },
+    "ternManifest": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-5DyOhHmXCQ4Cz2tmp2Yg4LELNSySeba1jsYqniFYIFg=",
+        "type": "file",
+        "url": "https://build.stencil.so/web/tern/latest/tern-build-manifest.txt"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://build.stencil.so/web/tern/latest/tern-build-manifest.txt"
       }
     }
   },

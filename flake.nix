@@ -9,15 +9,20 @@
       url = "github:Marin-Kitagawa/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    opencode = {
-      url = "github:anomalyco/opencode";
-    };
     rustyfiles = {
       url = "github:smykoff/rustyfiles.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     prism = {
       url = "github:FortoGraphy/prism-download-manager";
+      flake = false;
+    };
+    ternManifest = {
+      url = "https://build.stencil.so/web/tern/latest/tern-build-manifest.txt";
+      flake = false;
+    };
+    ternIcon = {
+      url = "https://raw.githubusercontent.com/stencil-hq/tern/main/app/tern/assets/icon/png/tern-512.png";
       flake = false;
     };
     # ghostty = {

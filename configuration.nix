@@ -126,16 +126,16 @@
       })
 
       (self: super: {
-        # Track the official OpenCode flake source so `nix flake update` updates the CLI.
-        opencode = super.callPackage ./pkgs/development/opencode.nix {
-          src = inputs.opencode.outPath;
-          rev = inputs.opencode.rev;
-        };
         # Track the community-maintained flake that follows upstream rustyfiles releases.
         rustyfiles = inputs.rustyfiles.packages.${super.stdenv.hostPlatform.system}.default;
         # Prism is built from its upstream source tracked as a flake input.
         prism = super.callPackage ./pkgs/web_internet/prism.nix {
           src = inputs.prism.outPath;
+        };
+        # Tern uses the signed release manifest to resolve version and asset hash.
+        tern = super.callPackage ./pkgs/terminals/tern.nix {
+          manifest = inputs.ternManifest;
+          icon = inputs.ternIcon;
         };
       })
 
@@ -299,4 +299,6 @@
   # programs.seahorse.enable = true;
   programs.dconf.enable = true;
   programs.nix-ld.enable = true;
+  # OpenCode Desktop can launch runtime-downloaded browser/office engines.
+  programs.nix-ld.libraries = pkgs.opencode-desktop.passthru.nixLdLibraries;
 }

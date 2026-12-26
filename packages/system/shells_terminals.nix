@@ -9,6 +9,7 @@
     # inputs.ghostty.packages.${pkgs.system}.default
     nushell
     powershell
+    tern
     zellij
     zoxide
     zsh
