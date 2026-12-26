@@ -13,10 +13,6 @@
       url = "github:Marin-Kitagawa/keyko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    gumcp = {
-      url = "github:Marin-Kitagawa/gumcp";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     rustyfiles = {
       url = "github:smykoff/rustyfiles.nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -11,6 +11,18 @@
         "url": "https://github.com/Marin-Kitagawa/sddm-sugar-dark/archive/ceb2c455663429be03ba62d9f898c571650ef7fe.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
+    "gumcp": {
+        "branch": "main",
+        "description": "Beautiful resumable cp replacement built with Charm's gum and Bubble Tea",
+        "homepage": null,
+        "owner": "Marin-Kitagawa",
+        "repo": "gumcp",
+        "rev": "8632c388861453903d26401badf0074202459147",
+        "sha256": "1bcj026sfrydvmnqdij3l8hn8hxi9pknm6p6xh0c9jyy375z6yzs",
+        "type": "tarball",
+        "url": "https://github.com/Marin-Kitagawa/gumcp/archive/8632c388861453903d26401badf0074202459147.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
     "nixpkgs": {
         "branch": "nixos-unstable",
         "description": "Nix Packages collection",

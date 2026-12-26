@@ -141,8 +141,9 @@
           manifest = inputs.ternManifest;
           icon = inputs.ternIcon;
         };
-        # gumcp is the resumable, gum-styled cp replacement.
-        gumcp = inputs.gumcp.packages.${super.stdenv.hostPlatform.system}.default;
+        # gumcp is the resumable, gum-styled cp replacement, versioned with niv
+        # in pkgs/nix/sources.json (update with `niv update gumcp` in pkgs/).
+        gumcp = super.callPackage ./pkgs/terminals/gumcp.nix {};
       })
 
       (self: super:

@@ -1,14 +1,18 @@
 {
   lib,
   buildGoModule,
-  src,
-  version ? "0.1.1",
 }:
+let
+  sources = import ../nix/sources.nix;
+  src = sources.gumcp.outPath;
+  version = lib.strings.trim (builtins.readFile (src + "/VERSION"));
+in
 buildGoModule rec {
   pname = "gumcp";
   inherit version src;
 
-  vendorHash = "sha256-wKz23q89r7HHQ4gh0ZpPqpJCKfK7KzZfjwhDjFoX6Y4=";
+  # Go dependencies are vendored in the gumcp repository.
+  vendorHash = null;
 
   ldflags = [
     "-s"
