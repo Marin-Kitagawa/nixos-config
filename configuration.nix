@@ -93,6 +93,10 @@
         enableSSHSupport = true;
       };
     };
+    keyko = {
+      enable = true;
+      autostart = true;
+    };
   };
   # Install firefox.
 
@@ -137,6 +141,8 @@
           manifest = inputs.ternManifest;
           icon = inputs.ternIcon;
         };
+        # gumcp is the resumable, gum-styled cp replacement.
+        gumcp = inputs.gumcp.packages.${super.stdenv.hostPlatform.system}.default;
       })
 
       (self: super:

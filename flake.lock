@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "gumcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798263182,
+        "narHash": "sha256-jg0zvSo1sP7Rc7WdiCi6SZ1zmSGWziM6ZA/QbzsPy8g=",
+        "owner": "Marin-Kitagawa",
+        "repo": "gumcp",
+        "rev": "12e1bb889110d59e501340ad3c09254b1471c9d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Marin-Kitagawa",
+        "repo": "gumcp",
+        "type": "github"
+      }
+    },
     "keyko": {
       "inputs": {
         "nixpkgs": [
@@ -69,6 +89,7 @@
     },
     "root": {
       "inputs": {
+        "gumcp": "gumcp",
         "keyko": "keyko",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
