@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "keyko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798260207,
+        "narHash": "sha256-eQj4ofGd2977UvMCnQ7sDK5VXlvf8iINucK4rIztjlM=",
+        "owner": "Marin-Kitagawa",
+        "repo": "keyko",
+        "rev": "6172104fd6b66c03ba3752857963445d6d31320f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Marin-Kitagawa",
+        "repo": "keyko",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1791644268,
@@ -49,6 +69,7 @@
     },
     "root": {
       "inputs": {
+        "keyko": "keyko",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "prism": "prism",

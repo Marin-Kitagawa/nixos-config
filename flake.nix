@@ -9,6 +9,10 @@
       url = "github:Marin-Kitagawa/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    keyko = {
+      url = "github:Marin-Kitagawa/keyko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rustyfiles = {
       url = "github:smykoff/rustyfiles.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +38,7 @@
     nixpkgs,
     nix-flatpak,
     sops-nix,
+    keyko,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -52,6 +57,7 @@
         nix-flatpak.nixosModules.nix-flatpak # No need to import this (or any other module installed this way) in any of the other files except in this flake file which the one on which this comment is.
         ./configuration.nix
         sops-nix.nixosModules.sops
+        keyko.nixosModules.default
       ];
     };
   };
